@@ -859,8 +859,7 @@ Metode pembayaran: ${pembayaran}
 ${catatan ? "Catatan: " + catatan : ""}
 
 --------------------------------
-Status: Menunggu pembayaran.
-Terima kasih sudah memesan di Kedai Salmaa ♡`;
+Tolong dicek dan diproses yaa kak, Terima kasih!🍅`;
 
   const url =
     "https://wa.me/" +
