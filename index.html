@@ -1,42 +1,398 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Salma Store - Aplikasi Premium</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fce7ed">
+
+  <title>Kedai Salmaa | Toko Digital Premium</title>
+  <meta name="description" content="Kedai Salmaa menyediakan berbagai produk digital premium dengan harga terjangkau.">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header><h1>Salma Store</h1><p id="status" aria-live="polite"></p></header>
-<main>
-<h2>Pilih paket</h2>
-<div id="produk"></div>
 
-<h2>Keranjang</h2>
-<div id="keranjang"></div>
+  <!-- DEKORASI -->
+  <div class="decoration decoration-one">✿</div>
+  <div class="decoration decoration-two">♡</div>
+  <div class="decoration decoration-three">✧</div>
+  <div class="decoration decoration-four">୨୧</div>
+  <div class="decoration decoration-five">🌷</div>
 
-<h2>Data pesanan</h2>
-<form id="form" name="pesanan" method="POST" data-netlify="true" netlify-honeypot="bot">
-  <input type="hidden" name="form-name" value="pesanan">
-  <p hidden><input name="bot"></p>
-  <input type="hidden" name="nomor_pesanan">
-  <input type="hidden" name="rincian">
-  <input type="hidden" name="total">
-  <label>Nama <input name="nama" required maxlength="60"></label>
-  <label>Nomor WhatsApp <input name="whatsapp" type="tel" required pattern="[0-9+ ]{9,16}"></label>
-  <label>Pembayaran <select name="pembayaran"><option>QRIS</option><option>GoPay</option><option>ShopeePay</option><option>DANA</option></select></label>
-  <label>Catatan <textarea name="catatan" maxlength="200"></textarea></label>
-  <button id="kirim">Buat pesanan</button>
-</form>
+  <!-- NAVIGASI -->
+  <nav class="navbar">
+    <a href="#home">Beranda</a>
+    <a href="#produk">Produk</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#informasi">Informasi</a>
+    <a href="#keranjang">🛒 Keranjang <span id="cart-count">0</span></a>
+  </nav>
 
-<section id="nota" hidden>
-  <h2>Nota pesanan</h2>
-  <pre id="isiNota"></pre>
-  <p id="info"></p>
-  <img id="qris" src="assets/qris.png" alt="QRIS Salma Store" hidden>
-  <a id="wa" class="tombol" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
-</section>
-</main>
-<script src="script.js"></script>
+  <main>
+
+    <!-- BERANDA -->
+    <section id="home" class="home-section">
+
+      <!-- HEADER -->
+      <div class="header-banner">
+        <img src="assets/header.jpg" alt="Header Kedai Salmaa">
+      </div>
+
+      <!-- PROFIL -->
+      <div class="profile-wrapper">
+        <img
+          src="assets/profil.jpg"
+          alt="Foto profil Kedai Salmaa"
+          class="profile-picture"
+        >
+      </div>
+
+      <!-- IDENTITAS TOKO -->
+      <div class="store-identity">
+
+        <p class="welcome-text">♡ Selamat Datang di ♡</p>
+
+        <h1>KEDAI SALMAA</h1>
+
+        <div class="ornament">───── ✧ ─────</div>
+
+        <!-- DESKRIPSI TOKO -->
+        <div class="store-description">
+          🚌🧀 ga‌a‌d‌a energi 🥨 ⊹ છ b‌U‌at ngeluh 🧩 ⋮
+          seⓂ️ua my e‌n‌e‌rgi gue ꒰ 🍅✋ kepake 🍓
+          𓈈 buat menjajakan 𓏲 🫕 dagangan ╭╯
+          m‌a‌n‌t‌a‌p ☀️ ini ◌ ↷ 24/7 🍄🐤 ໒꒱
+        </div>
+
+        <div class="store-status">
+          <span id="status-indicator">●</span>
+          <span id="status">BUKA</span>
+        </div>
+
+        <p class="opening-hours">
+          ⏰ Buka Setiap Hari · 09.00–22.00 WIB
+        </p>
+
+        <a href="#produk" class="explore-button">
+          Lihat Semua Produk ♡
+        </a>
+
+        <a href="#informasi" class="admin-button">
+          Informasi Toko ✧
+        </a>
+
+      </div>
+
+      <!-- KEUNGGULAN -->
+      <div class="feature-section">
+
+        <div class="feature-card">
+          <span>💗</span>
+          <h3>Harga Bersahabat</h3>
+          <p>Produk dengan harga terjangkau.</p>
+        </div>
+
+        <div class="feature-card">
+          <span>⚡</span>
+          <h3>Proses Mudah</h3>
+          <p>Pemesanan praktis dan sederhana.</p>
+        </div>
+
+        <div class="feature-card">
+          <span>🎀</span>
+          <h3>Pelayanan Ramah</h3>
+          <p>Siap membantu pesananmu.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- KATALOG PRODUK -->
+    <section id="produk" class="catalog-section">
+
+      <div class="section-heading">
+        <span>୨୧</span>
+        <h2>Katalog Produk</h2>
+        <p>Pilih produk digital favoritmu ♡</p>
+      </div>
+
+      <!-- FILTER KATEGORI -->
+      <div class="category-filter" id="category-filter">
+
+        <button type="button" class="active" data-category="all">
+          Semua
+        </button>
+
+        <button type="button" data-category="entertainment">
+          Hiburan
+        </button>
+
+        <button type="button" data-category="design">
+          Desain & Kreatif
+        </button>
+
+        <button type="button" data-category="productivity">
+          Produktivitas & AI
+        </button>
+
+      </div>
+
+      <!-- DAFTAR PRODUK DARI JAVASCRIPT -->
+      <div class="product-container" id="product-container">
+      </div>
+
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="testimonial-section">
+
+      <div class="section-heading">
+        <span>♡</span>
+        <h2>Testimoni Pelanggan</h2>
+        <p>Terima kasih sudah berbelanja di Kedai Salmaa!</p>
+      </div>
+
+      <div id="daftar-testimoni" class="testimonial-container">
+
+        <div class="testimonial-card">
+          <span>💌</span>
+          <p>Terima kasih sudah mempercayai Kedai Salmaa.</p>
+          <small>Salam hangat, Kedai Salmaa ♡</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- INFORMASI DAN FAQ -->
+    <section id="informasi" class="information-section">
+
+      <div class="section-heading">
+        <span>✧</span>
+        <h2>Informasi & Pertanyaan</h2>
+        <p>Informasi penting sebelum melakukan pemesanan.</p>
+      </div>
+
+      <div class="faq-container">
+
+        <details>
+          <summary>Bagaimana cara memesan produk?</summary>
+          <p>
+            Pilih produk yang diinginkan, tentukan paket,
+            masukkan ke keranjang, lalu isi formulir pemesanan.
+          </p>
+        </details>
+
+        <details>
+          <summary>Apa saja metode pembayaran?</summary>
+          <p>
+            Pembayaran tersedia melalui QRIS, DANA,
+            GoPay, dan ShopeePay.
+          </p>
+        </details>
+
+        <details>
+          <summary>Berapa jam operasional toko?</summary>
+          <p>
+            Kedai Salmaa buka setiap hari pukul
+            09.00 sampai 22.00 WIB.
+          </p>
+        </details>
+
+        <details>
+          <summary>Bagaimana ketentuan garansi?</summary>
+          <p>
+            Klaim garansi wajib menyertakan tangkapan layar
+            proses login dan diajukan maksimal 3 × 24 jam,
+            sesuai ketentuan produk.
+          </p>
+        </details>
+
+        <details>
+          <summary>Apakah semua produk membutuhkan email?</summary>
+          <p>
+            Persyaratan email mengikuti jenis produk.
+            Produk Canva Designer wajib mengisi email aktif
+            pada bagian Kirim Email.
+          </p>
+        </details>
+
+        <details>
+          <summary>Bagaimana jika ada kendala pesanan?</summary>
+          <p>
+            Kamu dapat menghubungi admin melalui WhatsApp
+            dengan menyertakan informasi pesanan.
+          </p>
+        </details>
+
+      </div>
+
+    </section>
+
+    <!-- KERANJANG -->
+    <section id="keranjang" class="cart-section">
+
+      <div class="section-heading">
+        <span>🛍️</span>
+        <h2>Keranjang Belanja</h2>
+        <p>Periksa produk pilihanmu sebelum memesan ♡</p>
+      </div>
+
+      <div id="keranjang-list">
+        <p class="empty-cart">
+          Keranjang kamu masih kosong ♡
+        </p>
+      </div>
+
+      <div class="cart-total">
+
+        <h3>Total Pembayaran</h3>
+
+        <p id="total">Rp0</p>
+
+      </div>
+
+      <a href="#checkout" class="checkout-link">
+        Lanjut ke Pemesanan →
+      </a>
+
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkout" class="checkout-section">
+
+      <div class="section-heading">
+        <span>🎀</span>
+        <h2>Data Pemesanan</h2>
+        <p>Lengkapi informasi pesananmu.</p>
+      </div>
+
+      <form id="form">
+
+        <label for="nama">Nama Lengkap</label>
+
+        <input
+          id="nama"
+          name="nama"
+          type="text"
+          placeholder="Masukkan nama lengkap"
+          maxlength="60"
+          required
+        >
+
+        <label for="whatsapp">Nomor WhatsApp</label>
+
+        <input
+          id="whatsapp"
+          name="whatsapp"
+          type="tel"
+          placeholder="Contoh: 08xxxxxxxxxx"
+          pattern="[0-9+ ]{9,16}"
+          required
+        >
+
+        <label for="email">Alamat Email</label>
+
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Masukkan email jika diperlukan"
+        >
+
+        <label for="pembayaran">Metode Pembayaran</label>
+
+        <select id="pembayaran" name="pembayaran" required>
+
+          <option value="">Pilih metode pembayaran</option>
+          <option value="QRIS">QRIS</option>
+          <option value="DANA">DANA</option>
+          <option value="GoPay">GoPay</option>
+          <option value="ShopeePay">ShopeePay</option>
+
+        </select>
+
+        <!-- INFORMASI PEMBAYARAN -->
+        <div id="payment-detail" hidden>
+
+          <h3>Informasi Pembayaran</h3>
+
+          <p id="payment-number"></p>
+
+          <button type="button" id="copy-payment">
+            Salin Nomor Pembayaran
+          </button>
+
+          <img
+            id="qris"
+            src="assets/qris.jpg"
+            alt="Kode QRIS Kedai Salmaa"
+            hidden
+          >
+
+        </div>
+
+        <label for="catatan">Catatan Tambahan</label>
+
+        <textarea
+          id="catatan"
+          name="catatan"
+          placeholder="Tulis catatan jika ada..."
+          maxlength="500"
+        ></textarea>
+
+        <button type="submit" id="kirim">
+          Buat Pesanan ♡
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- NOTA PESANAN -->
+    <section id="nota" hidden>
+
+      <div class="section-heading">
+        <span>💗</span>
+        <h2>Rincian Pesanan</h2>
+      </div>
+
+      <pre id="isiNota"></pre>
+
+      <p id="info"></p>
+
+      <a
+        id="wa"
+        class="tombol"
+        target="_blank"
+        rel="noopener"
+      >
+        Kirim Pesanan ke WhatsApp
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <h2>KEDAI SALMAA ♡</h2>
+
+    <p>Terima kasih sudaaa jajan gess!</p>
+
+    <p>Crafted with care ✧</p>
+
+    <small>
+      © 2026 Kedai Salmaa. Seluruh Hak Dilindungi.
+    </small>
+
+  </footer>
+
+  <script src="script.js"></script>
+
 </body>
 </html>
