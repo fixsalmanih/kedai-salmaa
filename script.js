@@ -1,4 +1,3 @@
-
 /* =========================================
    KEDAI SALMAA
    SISTEM PEMESANAN POP-UP
@@ -74,9 +73,12 @@ const PRODUK = [
     kategori: "entertainment",
     gambar: "assets/loklok.png",
     paket: [
-      ["BASIC - 1 bulan", 25000],
-      ["STANDARD - 1 bulan", 30000]
-    ]
+      ["SHARING BASIC - 1 bulan", 25000],
+      ["SHARING STANDARD - 1 bulan", 30000],
+      ["PRIVATE BASIC - 1 bulan", 60000],
+      ["PRIVATE STANDARD - 1 bulan", 84000]
+    ],
+    catatan: "Loklok Basic tidak bisa digunakan di TV, sedangkan Loklok Standard bisa digunakan di TV."
   },
 
   {
@@ -230,7 +232,7 @@ const PRODUK = [
     kategori: "productivity",
     gambar: "assets/duolingo.png",
     paket: [
-      ["FAM PLAN - 1 bulan", 20000]
+      ["Famplan - 1 bulan", 20000]
     ]
   },
 
@@ -250,7 +252,7 @@ const PRODUK = [
     gambar: "assets/picsart.jpeg",
     paket: [
       ["SHARING - 1 bulan", 15000],
-      ["PRIVATE - 2 bulan", 25000]
+      ["PRIVATE - 1 bulan", 25000]
     ]
   },
 
@@ -523,6 +525,7 @@ function buatPilihanTambahan(produk) {
     const label = buat("label", "Pilihan Akun");
     const replace = buat("select");
 
+    label.htmlFor = "spotify-replace";
     replace.id = "spotify-replace";
     replace.add(new Option("Pilih opsi", ""));
     replace.add(new Option("Replace", "replace"));
@@ -548,14 +551,17 @@ function buatPilihanTambahan(produk) {
   }
 
   if (produk.pilihanAkun === "youtube") {
-    tambahSelect(
+    const akun = tambahSelect(
       "Pilih Jenis Akun YouTube",
       "youtube-account",
       [
-        ["Akun seller (+Rp6.000)", "seller"],
-        ["Akun pribadi pelanggan", "customer"]
+        ["Email seller (+Rp6.000)", "seller"],
+        ["Email pribadi pelanggan", "customer"]
       ]
     );
+
+    // Perbarui harga langsung saat pilihan akun berubah.
+    akun.addEventListener("change", hitungHarga);
 
     wadah.append(
       buat(
@@ -740,6 +746,9 @@ $("product-duration").addEventListener("change", event => {
   if (event.target.value === "") {
     paketAktif = null;
     hargaAktif = 0;
+
+    $("unit-price").textContent = "Rp0";
+    $("order-total").textContent = "Rp0";
     return;
   }
 
@@ -750,8 +759,6 @@ $("product-duration").addEventListener("change", event => {
 });
 
 $("order-quantity").addEventListener("input", hitungHarga);
-
-$("youtube-account")?.addEventListener("change", hitungHarga);
 
 // =========================================
 // CHECKOUT KE WHATSAPP
@@ -768,10 +775,12 @@ $("order-form").addEventListener("submit", event => {
   const nama = $("customer-name").value.trim();
   const whatsapp = $("customer-whatsapp").value.trim();
   const email = $("customer-email").value.trim();
+
   const jumlah = Math.max(
     1,
     Number($("order-quantity").value) || 1
   );
+
   const pembayaran = $("payment-method").value;
   const catatan = $("order-note").value.trim();
 
@@ -818,9 +827,9 @@ $("order-form").addEventListener("submit", event => {
 
     if (akun === "seller") {
       harga += 6000;
-      detailAkun = "Akun seller (+Rp6.000)";
+      detailAkun = "Email seller (+Rp6.000)";
     } else {
-      detailAkun = "Akun pribadi pelanggan";
+      detailAkun = "Email pribadi pelanggan";
     }
   }
 
