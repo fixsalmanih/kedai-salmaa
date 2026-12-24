@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salma Store - Aplikasi Premium</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Salma Store</h1><p id="status" aria-live="polite"></p></header>
+<main>
+<h2>Pilih paket</h2>
+<div id="produk"></div>
+
+<h2>Keranjang</h2>
+<div id="keranjang"></div>
+
+<h2>Data pesanan</h2>
+<form id="form" name="pesanan" method="POST" data-netlify="true" netlify-honeypot="bot">
+  <input type="hidden" name="form-name" value="pesanan">
+  <p hidden><input name="bot"></p>
+  <input type="hidden" name="nomor_pesanan">
+  <input type="hidden" name="rincian">
+  <input type="hidden" name="total">
+  <label>Nama <input name="nama" required maxlength="60"></label>
+  <label>Nomor WhatsApp <input name="whatsapp" type="tel" required pattern="[0-9+ ]{9,16}"></label>
+  <label>Pembayaran <select name="pembayaran"><option>QRIS</option><option>GoPay</option><option>ShopeePay</option><option>DANA</option></select></label>
+  <label>Catatan <textarea name="catatan" maxlength="200"></textarea></label>
+  <button id="kirim">Buat pesanan</button>
+</form>
+
+<section id="nota" hidden>
+  <h2>Nota pesanan</h2>
+  <pre id="isiNota"></pre>
+  <p id="info"></p>
+  <img id="qris" src="assets/qris.png" alt="QRIS Salma Store" hidden>
+  <a id="wa" class="tombol" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
