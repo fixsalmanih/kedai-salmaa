@@ -763,17 +763,21 @@ main {
   }
 
   .navbar {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    white-space: nowrap;
-    gap: 3px;
-    padding: 12px 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    overflow: visible;
+    white-space: normal;
+    gap: 5px;
+    padding: 10px 8px;
   }
 
   .navbar a {
-    font-size: 13px;
-    padding: 8px 10px;
+    flex: 0 0 auto;
+    font-size: 12px;
+    padding: 8px 11px;
+    text-align: center;
   }
 
   .header-banner {
