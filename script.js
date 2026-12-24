@@ -1,968 +1,887 @@
 
 /* =========================================
    KEDAI SALMAA
-   JAVASCRIPT PEMESANAN PRODUK
+   SISTEM PEMESANAN POP-UP
+   HTML + CSS + JAVASCRIPT
+   TANPA BACKEND
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+const TOKO = {
+  nama: "KEDAI SALMAA",
+  wa: "62895622903587",
+  buka: 9,
+  tutup: 22
+};
 
-  /* =====================================
-     PENGATURAN TOKO
-  ===================================== */
+const PEMBAYARAN = {
+  DANA: "0895618345140",
+  GoPay: "0895622903587",
+  ShopeePay: "0895622903587",
+  QRIS: "assets/qris.jpg"
+};
 
-  const TOKO = {
-    nama: "Kedai Salmaa",
-    whatsapp: "62895622903587"
-  };
+// =========================================
+// DATA PRODUK DAN HARGA
+// =========================================
 
-  const PEMBAYARAN = {
-    DANA: "0895618345140",
-    GoPay: "0895622903587",
-    ShopeePay: "0895622903587",
-    QRIS: "assets/qris.jpg"
-  };
+const PRODUK = [
 
-  const $ = id => document.getElementById(id);
+  {
+    nama: "Netflix",
+    kategori: "entertainment",
+    gambar: "assets/netflix.jpg",
+    paket: [
+      ["1U - 1 hari", 7000],
+      ["1U - 3 hari", 14000],
+      ["1U - 7 hari", 18000],
+      ["1U - 1 bulan", 43000],
+      ["2U - 1 bulan", 28000],
+      ["SEMPRIV - 1 bulan", 49000]
+    ]
+  },
 
-  const rupiah = angka =>
-    new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-      maximumFractionDigits: 0
-    }).format(angka);
+  {
+    nama: "Disney+",
+    kategori: "entertainment",
+    gambar: "assets/disney.jpeg",
+    paket: [
+      ["SHARING - 1 hari", 5000],
+      ["SHARING - 3 hari", 12000],
+      ["SHARING - 7 hari", 20000],
+      ["SHARING - 1 bulan", 35000]
+    ],
+    catatan: "Login harus berkoordinasi dengan admin karena membutuhkan OTP."
+  },
 
-  /* =====================================
-     DATA PRODUK
-  ===================================== */
+  {
+    nama: "Canva Designer",
+    kategori: "design",
+    gambar: "assets/canva.png",
+    wajibEmail: true,
+    paket: [
+      ["1 hari", 2000],
+      ["3 hari", 4000],
+      ["7 hari", 5000],
+      ["1 bulan", 10000],
+      ["2 bulan", 12000],
+      ["3 bulan", 15000],
+      ["4 bulan", 18000]
+    ]
+  },
 
-  const PRODUK = [
+  {
+    nama: "Loklok",
+    kategori: "entertainment",
+    gambar: "assets/loklok.png",
+    paket: [
+      ["BASIC - 1 bulan", 25000],
+      ["STANDARD - 1 bulan", 30000]
+    ]
+  },
 
-    {
-      id: "netflix",
-      nama: "Netflix",
-      gambar: "assets/netflix.jpg",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "1U",
-          harga: {
-            "1 hari": 7000,
-            "3 hari": 14000,
-            "7 hari": 18000,
-            "1 bulan": 43000
-          }
-        },
-        {
-          nama: "2U",
-          harga: {
-            "1 bulan": 28000
-          }
-        },
-        {
-          nama: "SEMPRIV",
-          harga: {
-            "1 bulan": 49000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Spotify",
+    kategori: "entertainment",
+    gambar: "assets/spotify.jpeg",
+    paket: [
+      ["FAMPLAN - 1 bulan", 25000]
+    ],
+    pilihanAkun: "spotify"
+  },
 
-    {
-      id: "disney",
-      nama: "Disney+",
-      gambar: "assets/disney.jpeg",
-      kategori: "entertainment",
-      deskripsi: "Login OTP perlu koordinasi dengan admin.",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 hari": 5000,
-            "3 hari": 12000,
-            "7 hari": 20000,
-            "1 bulan": 35000
-          }
-        }
-      ]
-    },
+  {
+    nama: "YouTube",
+    kategori: "entertainment",
+    gambar: "assets/youtube.jpeg",
+    paket: [
+      ["FAMPLAN - 1 bulan", 12000],
+      ["FAMPLAN - 2 bulan", 20000],
+      ["INDPLAN - 1 bulan", 20000]
+    ],
+    pilihanAkun: "youtube"
+  },
 
-    {
-      id: "canva",
-      nama: "Canva Designer",
-      gambar: "assets/canva.png",
-      kategori: "design",
-      wajibEmail: true,
-      tanpaCatatan: true,
-      paket: [
-        {
-          nama: "DESIGNER",
-          harga: {
-            "1 hari": 2000,
-            "3 hari": 4000,
-            "7 hari": 5000,
-            "1 bulan": 10000,
-            "2 bulan": 12000,
-            "3 bulan": 15000,
-            "4 bulan": 18000
-          }
-        }
-      ]
-    },
+  {
+    nama: "WeTV",
+    kategori: "entertainment",
+    gambar: "assets/wetv.jpg",
+    paket: [
+      ["SHARING - 1 hari", 5000],
+      ["SHARING - 3 hari", 7000],
+      ["SHARING - 7 hari", 10000],
+      ["SHARING - 1 bulan", 15000],
+      ["ANLIM - 1 bulan", 25000],
+      ["STANDARD - 1 bulan", 40000]
+    ]
+  },
 
-    {
-      id: "loklok",
-      nama: "Loklok",
-      gambar: "assets/loklok.png",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "BASIC",
-          harga: {
-            "1 bulan": 25000
-          }
-        },
-        {
-          nama: "STANDARD",
-          harga: {
-            "1 bulan": 30000
-          }
-        }
-      ]
-    },
+  {
+    nama: "CapCut",
+    kategori: "design",
+    gambar: "assets/capcut.png",
+    paket: [
+      ["SHARING - 7 hari", 18000],
+      ["SHARING - 1 bulan", 35000],
+      ["PRIVATE - 7 hari", 26000],
+      ["PRIVATE - 1 bulan", 48000]
+    ]
+  },
 
-    {
-      id: "spotify",
-      nama: "Spotify",
-      gambar: "assets/spotify.jpeg",
-      kategori: "entertainment",
-      opsi: "spotify",
-      paket: [
-        {
-          nama: "FAMPLAN",
-          harga: {
-            "1 bulan": 25000
-          }
-        }
-      ]
-    },
+  {
+    nama: "iQIYI",
+    kategori: "entertainment",
+    gambar: "assets/iqiyi.jpg",
+    paket: [
+      ["SHARING - 1 hari", 4000],
+      ["SHARING - 3 hari", 8000],
+      ["SHARING - 7 hari", 10000],
+      ["SHARING - 1 bulan", 15000],
+      ["ANLIM - 1 bulan", 25000],
+      ["PRIVATE - 1 bulan", 45000]
+    ]
+  },
 
-    {
-      id: "youtube",
-      nama: "YouTube",
-      gambar: "assets/youtube.jpeg",
-      kategori: "entertainment",
-      opsi: "youtube",
-      paket: [
-        {
-          nama: "FAMPLAN",
-          harga: {
-            "1 bulan": 12000,
-            "2 bulan": 20000
-          }
-        },
-        {
-          nama: "INDPLAN",
-          harga: {
-            "1 bulan": 20000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Prime Video",
+    kategori: "entertainment",
+    gambar: "assets/prime-video.png",
+    paket: [
+      ["SHARING - 1 hari", 4000],
+      ["SHARING - 3 hari", 8000],
+      ["SHARING - 7 hari", 12000],
+      ["ANLIM - 1 bulan", 20000],
+      ["PRIVATE - 1 bulan", 35000]
+    ]
+  },
 
-    {
-      id: "wetv",
-      nama: "WeTV",
-      gambar: "assets/wetv.jpg",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 hari": 5000,
-            "3 hari": 7000,
-            "7 hari": 10000,
-            "1 bulan": 15000
-          }
-        },
-        {
-          nama: "ANLIM",
-          harga: {
-            "1 bulan": 25000
-          }
-        },
-        {
-          nama: "STANDARD",
-          harga: {
-            "1 bulan": 40000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Vidio Platinum",
+    kategori: "entertainment",
+    gambar: "assets/vidio.png",
+    paket: [
+      ["MOBILE - Private 1 hari", 10000],
+      ["MOBILE - Private 3 hari", 15000],
+      ["MOBILE - Private 7 hari", 20000],
+      ["MOBILE - Sharing 1 bulan (2U)", 28000],
+      ["MOBILE - Private 1 bulan", 38000],
+      ["ALL DEVICE - Private 1 hari", 14000],
+      ["ALL DEVICE - Private 3 hari", 21000],
+      ["ALL DEVICE - Private 7 hari", 32000],
+      ["ALL DEVICE - Sharing 1 bulan (2U)", 35000],
+      ["ALL DEVICE - Private 1 bulan", 56000]
+    ]
+  },
 
-    {
-      id: "capcut",
-      nama: "CapCut",
-      gambar: "assets/capcut.png",
-      kategori: "design",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "7 hari": 18000,
-            "1 bulan": 35000
-          }
-        },
-        {
-          nama: "PRIVATE",
-          harga: {
-            "7 hari": 26000,
-            "1 bulan": 48000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Viu",
+    kategori: "entertainment",
+    gambar: "assets/Viu.jpg",
+    paket: [
+      ["ANLIM - 1 hari", 3000],
+      ["ANLIM - 3 hari", 6000],
+      ["ANLIM - 7 hari", 10000],
+      ["ANLIM - 1 bulan", 15000]
+    ]
+  },
 
-    {
-      id: "iqiyi",
-      nama: "iQIYI",
-      gambar: "assets/iqiyi.jpg",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 hari": 4000,
-            "3 hari": 8000,
-            "7 hari": 10000,
-            "1 bulan": 15000
-          }
-        },
-        {
-          nama: "ANLIM",
-          harga: {
-            "1 bulan": 25000
-          }
-        },
-        {
-          nama: "PRIVATE",
-          harga: {
-            "1 bulan": 45000
-          }
-        }
-      ]
-    },
+  {
+    nama: "GPT Plus",
+    kategori: "productivity",
+    gambar: "assets/gpt.jpg",
+    paket: [
+      ["SHAR 5U - 1 hari", 15000],
+      ["SHAR 5U - 3 hari", 20000],
+      ["SHAR 5U - 7 hari", 30000],
+      ["SHAR 5U - 1 bulan", 55000]
+    ],
+    catatan: "Wajib menghubungi admin sebelum login. Login membutuhkan OTP. Admin dan pelanggan harus tersedia bersama."
+  },
 
-    {
-      id: "prime",
-      nama: "Prime Video",
-      gambar: "assets/prime-video.png",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 hari": 4000,
-            "3 hari": 8000,
-            "7 hari": 12000
-          }
-        },
-        {
-          nama: "ANLIM",
-          harga: {
-            "1 bulan": 20000
-          }
-        },
-        {
-          nama: "PRIVATE",
-          harga: {
-            "1 bulan": 35000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Microsoft 365",
+    kategori: "productivity",
+    gambar: "assets/ms365.jpeg",
+    wajibEmail: true,
+    paket: [
+      ["FAMPLAN - 1 bulan", 12000]
+    ]
+  },
 
-    {
-      id: "vidio",
-      nama: "Vidio Platinum",
-      gambar: "assets/vidio.png",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "MOBILE - PRIVATE",
-          harga: {
-            "1 hari": 10000,
-            "3 hari": 15000,
-            "7 hari": 20000,
-            "1 bulan": 38000
-          }
-        },
-        {
-          nama: "MOBILE - SHARING (2U)",
-          harga: {
-            "1 bulan": 28000
-          }
-        },
-        {
-          nama: "ALL DEVICE - PRIVATE",
-          harga: {
-            "1 hari": 14000,
-            "3 hari": 21000,
-            "7 hari": 32000,
-            "1 bulan": 56000
-          }
-        },
-        {
-          nama: "ALL DEVICE - SHARING (2U)",
-          harga: {
-            "1 bulan": 35000
-          }
-        }
-      ]
-    },
+  {
+    nama: "HBO Max",
+    kategori: "entertainment",
+    gambar: "assets/hbomax.jpg",
+    paket: [
+      ["SHARING UNLIMITED - 1 bulan", 25000]
+    ]
+  },
 
-    {
-      id: "viu",
-      nama: "Viu",
-      gambar: "assets/Viu.jpg",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "ANLIM",
-          harga: {
-            "1 hari": 3000,
-            "3 hari": 6000,
-            "7 hari": 10000,
-            "1 bulan": 15000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Wattpad",
+    kategori: "entertainment",
+    gambar: "assets/wattpad.jpg",
+    paket: [
+      ["SHARING - 1 bulan", 15000]
+    ]
+  },
 
-    {
-      id: "gpt",
-      nama: "GPT Plus",
-      gambar: "assets/gpt.jpg",
-      kategori: "productivity",
-      deskripsi: "Hubungi admin sebelum login karena membutuhkan OTP.",
-      paket: [
-        {
-          nama: "SHAR 5U",
-          harga: {
-            "1 hari": 15000,
-            "3 hari": 20000,
-            "7 hari": 30000,
-            "1 bulan": 55000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Duolingo",
+    kategori: "productivity",
+    gambar: "assets/duolingo.png",
+    paket: [
+      ["FAM PLAN - 1 bulan", 20000]
+    ]
+  },
 
-    {
-      id: "microsoft",
-      nama: "Microsoft 365",
-      gambar: "assets/ms365.jpeg",
-      kategori: "productivity",
-      wajibEmail: true,
-      paket: [
-        {
-          nama: "FAMPLAN",
-          harga: {
-            "1 bulan": 12000
-          }
-        }
-      ]
-    },
+  {
+    nama: "Bstation",
+    kategori: "entertainment",
+    gambar: "assets/bstation.jpeg",
+    paket: [
+      ["SHARING - 1 bulan", 15000],
+      ["PRIVATE - 1 bulan", 43000]
+    ]
+  },
 
-    {
-      id: "hbomax",
-      nama: "HBO Max",
-      gambar: "assets/hbomax.jpg",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "SHARING UNLIMITED",
-          harga: {
-            "1 bulan": 25000
-          }
-        }
-      ]
-    },
+  {
+    nama: "PicsArt",
+    kategori: "design",
+    gambar: "assets/picsart.jpeg",
+    paket: [
+      ["SHARING - 1 bulan", 15000],
+      ["PRIVATE - 2 bulan", 25000]
+    ]
+  },
 
-    {
-      id: "wattpad",
-      nama: "Wattpad",
-      gambar: "assets/wattpad.jpg",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 bulan": 15000
-          }
-        }
-      ]
-    },
-
-    {
-      id: "duolingo",
-      nama: "Duolingo",
-      gambar: "assets/duolingo.png",
-      kategori: "productivity",
-      paket: [
-        {
-          nama: "FAM PLAN",
-          harga: {
-            "1 bulan": 20000
-          }
-        }
-      ]
-    },
-
-    {
-      id: "bstation",
-      nama: "Bstation",
-      gambar: "assets/bstation.jpeg",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 bulan": 15000
-          }
-        },
-        {
-          nama: "PRIVATE",
-          harga: {
-            "1 bulan": 43000
-          }
-        }
-      ]
-    },
-
-    {
-      id: "picsart",
-      nama: "PicsArt",
-      gambar: "assets/picsart.jpeg",
-      kategori: "design",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 bulan": 15000
-          }
-        },
-        {
-          nama: "PRIVATE",
-          harga: {
-            "2 bulan": 25000
-          }
-        }
-      ]
-    },
-
-    {
-      id: "youku",
-      nama: "Youku",
-      gambar: "assets/youku.png",
-      kategori: "entertainment",
-      paket: [
-        {
-          nama: "SHARING",
-          harga: {
-            "1 bulan": 15000
-          }
-        }
-      ]
-    }
-
-  ];
-
-  /* =====================================
-     ELEMEN HTML
-  ===================================== */
-
-  const wadahProduk = $("product-container");
-  const filterKategori = $("category-filter");
-
-  const modal = $("product-modal");
-  const modalNama = $("modal-product-name");
-  const modalGambar = $("modal-product-image");
-  const modalDeskripsi = $("modal-product-description");
-
-  const form = $("order-form");
-  const pilihPaket = $("product-package");
-  const pilihDurasi = $("product-duration");
-
-  const hargaSatuan = $("unit-price");
-  const hargaTotal = $("order-total");
-
-  const pilihanTambahan = $("product-options");
-
-  const emailGroup = $("email-group");
-  const emailInput = $("customer-email");
-
-  const catatanInput = $("order-note");
-
-  const metodePembayaran = $("payment-method");
-  const detailPembayaran = $("payment-detail");
-  const nomorPembayaran = $("payment-number");
-  const gambarQRIS = $("qris");
-
-  let produkAktif = null;
-  let paketAktif = null;
-  let durasiAktif = null;
-  let hargaAktif = 0;
-  let tambahanHarga = 0;
-
-  /* =====================================
-     STATUS TOKO OTOMATIS WIB
-  ===================================== */
-
-  function perbaruiStatusToko() {
-
-    const sekarang = new Date();
-
-    const waktuWIB = new Intl.DateTimeFormat(
-      "en-GB",
-      {
-        timeZone: "Asia/Jakarta",
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23"
-      }
-    ).format(sekarang);
-
-    const [jam, menit] = waktuWIB.split(":").map(Number);
-
-    const totalMenit = jam * 60 + menit;
-
-    const buka = totalMenit >= 540 && totalMenit < 1320;
-
-    const status = $("status");
-    const indikator = $("status-indicator");
-
-    if (!status || !indikator) return;
-
-    status.textContent = buka ? "BUKA" : "TUTUP";
-
-    const wadahStatus = status.closest(".store-status");
-
-    if (wadahStatus) {
-      wadahStatus.classList.toggle("closed", !buka);
-    }
-
-    indikator.style.color = buka ? "#25a66a" : "#e15c68";
+  {
+    nama: "Youku",
+    kategori: "entertainment",
+    gambar: "assets/youku.png",
+    paket: [
+      ["SHARING - 1 bulan", 15000]
+    ]
   }
 
-  perbaruiStatusToko();
-  setInterval(perbaruiStatusToko, 30000);
+];
 
-  /* =====================================
-     TAMPILKAN PRODUK
-  ===================================== */
+// =========================================
+// FUNGSI DASAR
+// =========================================
 
-  function tampilkanProduk(kategori = "all") {
+const $ = id => document.getElementById(id);
 
-    wadahProduk.innerHTML = "";
+const rp = angka =>
+  "Rp" + Number(angka).toLocaleString("id-ID");
 
-    const daftar = PRODUK.filter(produk =>
-      kategori === "all" || produk.kategori === kategori
-    );
+let produkAktif = null;
+let paketAktif = null;
+let hargaAktif = 0;
 
-    daftar.forEach(produk => {
+function buat(tag, teks = "", kelas = "") {
+  const el = document.createElement(tag);
 
-      const kartu = document.createElement("article");
+  if (teks) el.textContent = teks;
+  if (kelas) el.className = kelas;
 
-      kartu.className = "product-card";
-      kartu.dataset.id = produk.id;
+  return el;
+}
 
-      const gambar = document.createElement("img");
+// =========================================
+// MENAMPILKAN KATALOG
+// =========================================
 
-      gambar.src = produk.gambar;
-      gambar.alt = produk.nama;
-      gambar.loading = "lazy";
+function tampilkanProduk(filter = "all") {
+  const wadah = $("product-container");
+  if (!wadah) return;
 
-      gambar.onerror = function () {
-        this.style.visibility = "hidden";
-      };
+  wadah.innerHTML = "";
 
-      const nama = document.createElement("h3");
-      nama.textContent = produk.nama;
+  PRODUK
+    .filter(p => filter === "all" || p.kategori === filter)
+    .forEach(p => {
 
-      const keterangan = document.createElement("p");
+      const kartu = buat("div", "", "product-card");
 
-      const hargaTerendah = Math.min(
-        ...produk.paket.flatMap(p =>
-          Object.values(p.harga)
+      if (p.gambar) {
+        const gambar = buat("img");
+
+        gambar.src = p.gambar;
+        gambar.alt = p.nama;
+        gambar.className = "product-image";
+
+        gambar.onerror = () => {
+          gambar.style.display = "none";
+        };
+
+        kartu.append(gambar);
+      }
+
+      kartu.append(buat("h3", p.nama));
+
+      const harga = buat(
+        "p",
+        "Mulai " + rp(
+          Math.min(...p.paket.map(x => x[1]))
         )
       );
 
-      keterangan.textContent =
-        "Mulai " + rupiah(hargaTerendah);
+      kartu.append(harga);
 
-      const tombol = document.createElement("button");
-
-      tombol.type = "button";
-      tombol.textContent = "Pilih Produk ♡";
-
-      tombol.addEventListener("click", () => {
-        bukaPemesanan(produk.id);
-      });
-
-      kartu.addEventListener("click", event => {
-
-        if (event.target.tagName !== "BUTTON") {
-          bukaPemesanan(produk.id);
-        }
-
-      });
-
-      kartu.append(
-        gambar,
-        nama,
-        keterangan,
-        tombol
+      const tombol = buat(
+        "button",
+        "Pilih Produk ♡"
       );
 
-      wadahProduk.appendChild(kartu);
+      tombol.type = "button";
+      tombol.addEventListener("click", () => bukaPemesanan(p));
 
+      kartu.append(tombol);
+      wadah.append(kartu);
     });
+}
 
-  }
+// =========================================
+// FILTER KATEGORI
+// =========================================
 
-  tampilkanProduk();
+document.querySelectorAll("[data-category]").forEach(tombol => {
+  tombol.addEventListener("click", () => {
 
-  /* =====================================
-     FILTER KATEGORI
-  ===================================== */
-
-  filterKategori.addEventListener("click", event => {
-
-    const tombol = event.target.closest("button[data-category]");
-
-    if (!tombol) return;
-
-    filterKategori
-      .querySelectorAll("button")
-      .forEach(btn => btn.classList.remove("active"));
+    document.querySelectorAll("[data-category]")
+      .forEach(item => item.classList.remove("active"));
 
     tombol.classList.add("active");
 
     tampilkanProduk(tombol.dataset.category);
-
   });
+});
 
-  /* =====================================
-     BUKA PEMESANAN
-  ===================================== */
+// =========================================
+// MEMBUKA POP-UP PEMESANAN
+// =========================================
 
-  function bukaPemesanan(id) {
+function bukaPemesanan(produk) {
+  produkAktif = produk;
+  paketAktif = null;
+  hargaAktif = 0;
 
-    produkAktif = PRODUK.find(p => p.id === id);
+  const modal = $("product-modal");
+  const form = $("order-form");
 
-    if (!produkAktif) return;
+  form.reset();
 
-    form.reset();
+  $("selected-product").value = produk.nama;
+  $("modal-product-name").textContent = produk.nama;
 
-    paketAktif = null;
-    durasiAktif = null;
-    hargaAktif = 0;
-    tambahanHarga = 0;
+  const gambar = $("modal-product-image");
 
-    $("selected-product").value = produkAktif.nama;
+  if (produk.gambar) {
+    gambar.src = produk.gambar;
+    gambar.alt = produk.nama;
+    gambar.hidden = false;
 
-    modalNama.textContent = produkAktif.nama;
-
-    modalGambar.src = produkAktif.gambar;
-    modalGambar.alt = produkAktif.nama;
-
-    modalGambar.onerror = function () {
-      this.style.visibility = "hidden";
+    gambar.onerror = () => {
+      gambar.hidden = true;
     };
-
-    modalGambar.style.visibility = "visible";
-
-    modalDeskripsi.textContent = produkAktif.deskripsi || "";
-
-    pilihPaket.innerHTML =
-      '<option value="">Pilih paket</option>';
-
-    produkAktif.paket.forEach((paket, index) => {
-
-      const option = document.createElement("option");
-
-      option.value = index;
-      option.textContent = paket.nama;
-
-      pilihPaket.appendChild(option);
-
-    });
-
-    pilihDurasi.innerHTML =
-      '<option value="">Pilih durasi</option>';
-
-    pilihDurasi.disabled = true;
-
-    hargaSatuan.textContent = rupiah(0);
-    hargaTotal.textContent = rupiah(0);
-
-    pilihanTambahan.innerHTML = "";
-    pilihanTambahan.hidden = true;
-
-    emailGroup.hidden = !produkAktif.wajibEmail;
-    emailInput.required = Boolean(produkAktif.wajibEmail);
-
-    catatanInput.value = "";
-
-    const grupCatatan = catatanInput.closest(".form-group");
-
-    grupCatatan.hidden = Boolean(produkAktif.tanpaCatatan);
-
-    aturOpsiTambahan();
-
-    detailPembayaran.hidden = true;
-    metodePembayaran.value = "";
-
-    gambarQRIS.hidden = true;
-
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    modal.querySelector(".modal-content").scrollTop = 0;
-
+  } else {
+    gambar.hidden = true;
   }
 
-  /* =====================================
-     TUTUP PEMESANAN
-  ===================================== */
+  $("modal-product-description").textContent =
+    produk.catatan || "Silakan pilih paket yang tersedia.";
 
-  function tutupPemesanan() {
+  $("order-quantity").value = 1;
 
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
+  $("product-options").innerHTML = "";
+  $("product-options").hidden = true;
 
-    document.body.style.overflow = "";
+  $("email-group").hidden = !produk.wajibEmail;
+  $("customer-email").required = !!produk.wajibEmail;
 
+  isiPilihanPaket(produk);
+
+  $("product-duration").innerHTML =
+    '<option value="">Pilih durasi</option>';
+
+  $("product-duration").disabled = true;
+
+  $("unit-price").textContent = "Rp0";
+  $("order-total").textContent = "Rp0";
+
+  buatPilihanTambahan(produk);
+
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+}
+
+// =========================================
+// PILIHAN PAKET DAN DURASI
+// =========================================
+
+function pecahPaket(nama) {
+  const posisi = nama.lastIndexOf(" - ");
+
+  if (posisi === -1) {
+    return {
+      paket: "Reguler",
+      durasi: nama
+    };
   }
 
-  $("modal-close").addEventListener("click", tutupPemesanan);
-  $("modal-overlay").addEventListener("click", tutupPemesanan);
+  return {
+    paket: nama.slice(0, posisi),
+    durasi: nama.slice(posisi + 3)
+  };
+}
 
-  document.addEventListener("keydown", event => {
+function isiPilihanPaket(produk) {
+  const select = $("product-package");
 
-    if (event.key === "Escape" && !modal.hidden) {
-      tutupPemesanan();
-    }
+  select.innerHTML =
+    '<option value="">Pilih paket terlebih dahulu</option>';
 
+  const daftar = [
+    ...new Set(
+      produk.paket.map(item => pecahPaket(item[0]).paket)
+    )
+  ];
+
+  daftar.forEach(nama => {
+    select.add(new Option(nama, nama));
+  });
+}
+
+function isiPilihanDurasi(namaPaket) {
+  const select = $("product-duration");
+
+  select.innerHTML =
+    '<option value="">Pilih durasi</option>';
+
+  select.disabled = true;
+
+  if (!namaPaket || !produkAktif) return;
+
+  const daftar = produkAktif.paket
+    .map((item, index) => ({
+      index,
+      ...pecahPaket(item[0])
+    }))
+    .filter(item => item.paket === namaPaket);
+
+  daftar.forEach(item => {
+    select.add(
+      new Option(item.durasi, item.index)
+    );
   });
 
-  /* =====================================
-     PILIH PAKET
-  ===================================== */
+  select.disabled = false;
+}
 
-  pilihPaket.addEventListener("change", () => {
+// =========================================
+// PILIHAN TAMBAHAN PRODUK
+// =========================================
 
-    const index = pilihPaket.value;
+function buatPilihanTambahan(produk) {
+  const wadah = $("product-options");
 
-    if (index === "") {
+  function tambahSelect(judul, id, pilihan) {
+    const grup = buat("div", "", "form-group");
 
-      paketAktif = null;
-      pilihDurasi.disabled = true;
+    const label = buat("label", judul);
+    label.htmlFor = id;
 
-      pilihDurasi.innerHTML =
-        '<option value="">Pilih durasi</option>';
-
-      perbaruiHarga();
-      return;
-
-    }
-
-    paketAktif = produkAktif.paket[Number(index)];
-
-    pilihDurasi.innerHTML =
-      '<option value="">Pilih durasi</option>';
-
-    Object.keys(paketAktif.harga).forEach(durasi => {
-
-      const option = document.createElement("option");
-
-      option.value = durasi;
-      option.textContent = durasi;
-
-      pilihDurasi.appendChild(option);
-
-    });
-
-    pilihDurasi.disabled = false;
-
-    durasiAktif = null;
-
-    perbaruiHarga();
-
-  });
-
-  /* =====================================
-     PILIH DURASI
-  ===================================== */
-
-  pilihDurasi.addEventListener("change", () => {
-
-    durasiAktif = pilihDurasi.value;
-
-    if (durasiAktif && paketAktif) {
-      hargaAktif = paketAktif.harga[durasiAktif];
-    } else {
-      hargaAktif = 0;
-    }
-
-    perbaruiHarga();
-
-  });
-
-  /* =====================================
-     OPSI SPOTIFY DAN YOUTUBE
-  ===================================== */
-
-  function buatSelect(label, id, pilihan) {
-
-    const grup = document.createElement("div");
-
-    grup.className = "form-group";
-
-    const judul = document.createElement("label");
-
-    judul.htmlFor = id;
-    judul.textContent = label;
-
-    const select = document.createElement("select");
-
+    const select = buat("select");
     select.id = id;
     select.required = true;
 
-    const awal = document.createElement("option");
-
-    awal.value = "";
-    awal.textContent = "Pilih " + label.toLowerCase();
-
-    select.appendChild(awal);
+    select.add(new Option("Pilih terlebih dahulu", ""));
 
     pilihan.forEach(item => {
-
-      const option = document.createElement("option");
-
-      option.value = item.value;
-      option.textContent = item.label;
-
-      select.appendChild(option);
-
+      select.add(new Option(item[0], item[1]));
     });
 
-    grup.append(judul, select);
-    pilihanTambahan.appendChild(grup);
+    grup.append(label, select);
+    wadah.append(grup);
 
     return select;
-
   }
 
-  function aturOpsiTambahan() {
+  if (produk.pilihanAkun === "spotify") {
+    const akun = tambahSelect(
+      "Pilih Jenis Akun Spotify",
+      "spotify-account",
+      [
+        ["Akun dari seller", "seller"],
+        ["Akun pribadi pelanggan", "customer"]
+      ]
+    );
 
-    pilihanTambahan.innerHTML = "";
-    pilihanTambahan.hidden = true;
+    const grupReplace = buat("div", "", "form-group");
+    const label = buat("label", "Pilihan Akun");
+    const replace = buat("select");
 
-    if (produkAktif.opsi === "spotify") {
+    replace.id = "spotify-replace";
+    replace.add(new Option("Pilih opsi", ""));
+    replace.add(new Option("Replace", "replace"));
+    replace.add(new Option("No Replace", "noreplace"));
+    replace.hidden = true;
+    replace.required = false;
 
-      pilihanTambahan.hidden = false;
+    grupReplace.append(label, replace);
+    wadah.append(grupReplace);
 
-      const akun = buatSelect(
-        "Jenis Akun",
-        "spotify-account",
-        [
-          {
-            value: "akun seller",
-            label: "Akun dari Seller (Tanpa Biaya Tambahan)"
-          },
-          {
-            value: "akun sendiri replace",
-            label: "Akun Sendiri - Replace"
-          },
-          {
-            value: "akun sendiri no replace",
-            label: "Akun Sendiri - No Replace"
-          }
-        ]
-      );
+    akun.addEventListener("change", () => {
+      replace.hidden = akun.value !== "customer";
+      replace.required = akun.value === "customer";
+      replace.value = "";
+    });
 
-      const info = document.createElement("p");
-
-      info.id = "spotify-info";
-      info.className = "option-info";
-
-      info.textContent =
-        "Replace: followers akan hilang, tetapi playlist tetap ada. No Replace hanya untuk akun yang belum pernah Premium.";
-
-      pilihanTambahan.appendChild(info);
-
-      akun.addEventListener("change", () => {
-
-        if (akun.value === "akun sendiri replace") {
-          info.textContent =
-            "Catatan: Followers akan hilang, tetapi playlist tetap ada.";
-        } else if (akun.value === "akun sendiri no replace") {
-          info.textContent =
-            "Catatan: Akun pelanggan belum pernah berlangganan Premium.";
-        } else {
-          info.textContent =
-            "Akun disediakan seller, tanpa biaya tambahan.";
-        }
-
-      });
-
-    }
-
-    if (produkAktif.opsi === "youtube") {
-
-      pilihanTambahan.hidden = false;
-
-      const akun = buatSelect(
-        "Jenis Akun",
-        "youtube-account",
-        [
-          {
-            value: "akun sendiri",
-            label: "Akun Pelanggan"
-          },
-          {
-            value: "akun seller",
-            label: "Akun Seller (+Rp6.000)"
-          }
-        ]
-      );
-
-      const info = document.createElement("p");
-
-      info.className = "option-info";
-
-      info.textContent =
-        "Email pelanggan hanya dapat digunakan untuk 2 kali aktivasi Premium. Setelah itu wajib menggunakan email baru.";
-
-      pilihanTambahan.appendChild(info);
-
-      akun.addEventListener("change", () => {
-        perbaruiHarga();
-      });
-
-    }
-
+    wadah.append(
+      buat(
+        "small",
+        "Replace: followers akan hilang, tetapi playlist tetap ada. No Replace hanya untuk akun yang belum pernah Premium."
+      )
+    );
   }
 
-  function ambilOpsiTambahan() {
+  if (produk.pilihanAkun === "youtube") {
+    tambahSelect(
+      "Pilih Jenis Akun YouTube",
+      "youtube-account",
+      [
+        ["Akun seller (+Rp6.000)", "seller"],
+        ["Akun pribadi pelanggan", "customer"]
+      ]
+    );
 
-    if (!produkAktif || !produkAktif.opsi) {
-      return "";
+    wadah.append(
+      buat(
+        "small",
+        "Email pelanggan hanya dapat digunakan untuk 2 kali aktivasi Premium. Setelah itu wajib menggunakan email baru."
+      )
+    );
+  }
+
+  if (wadah.children.length > 0) {
+    wadah.hidden = false;
+  }
+}
+
+// =========================================
+// PERHITUNGAN HARGA
+// =========================================
+
+function hitungHarga() {
+  if (!produkAktif || !paketAktif) return;
+
+  const jumlah = Math.max(
+    1,
+    Number($("order-quantity").value) || 1
+  );
+
+  let harga = hargaAktif;
+
+  const akunYoutube = $("youtube-account");
+
+  if (
+    produkAktif.pilihanAkun === "youtube" &&
+    akunYoutube &&
+    akunYoutube.value === "seller"
+  ) {
+    harga += 6000;
+  }
+
+  $("unit-price").textContent = rp(harga);
+  $("order-total").textContent = rp(harga * jumlah);
+}
+
+// =========================================
+// STATUS TOKO OTOMATIS WIB
+// =========================================
+
+function statusToko() {
+  const bagian = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const jam = Number(
+    bagian.find(x => x.type === "hour").value
+  );
+
+  const menit = Number(
+    bagian.find(x => x.type === "minute").value
+  );
+
+  const sekarang = jam * 60 + menit;
+
+  const buka =
+    sekarang >= TOKO.buka * 60 &&
+    sekarang < TOKO.tutup * 60;
+
+  const status = $("status");
+  const indikator = $("status-indicator");
+  const wadah = indikator?.parentElement;
+
+  if (status) {
+    status.textContent = buka
+      ? "OPEN / BUKA SEKARANG"
+      : "CLOSED / TUTUP — Pesanan diproses saat toko buka";
+  }
+
+  if (wadah) {
+    wadah.classList.toggle("open", buka);
+    wadah.classList.toggle("closed", !buka);
+  }
+
+  if (indikator) {
+    indikator.style.color = buka ? "#22a06b" : "#dc3545";
+  }
+}
+
+// =========================================
+// PEMBAYARAN DAN QRIS
+// =========================================
+
+function aturPembayaran() {
+  const metode = $("payment-method");
+  const detail = $("payment-detail");
+  const nomor = $("payment-number");
+  const gambar = $("qris");
+  const salin = $("copy-payment");
+
+  function update() {
+    const pilihan = metode.value;
+
+    detail.hidden = !pilihan;
+
+    if (!pilihan) return;
+
+    if (pilihan === "QRIS") {
+      nomor.textContent = "Silakan scan QRIS berikut.";
+      gambar.src = PEMBAYARAN.QRIS;
+      gambar.hidden = false;
+      salin.hidden = true;
+    } else {
+      nomor.textContent = PEMBAYARAN[pilihan] || "-";
+      gambar.hidden = true;
+      salin.hidden = false;
+    }
+  }
+
+  metode.addEventListener("change", update);
+  update();
+}
+
+// =========================================
+// SALIN NOMOR PEMBAYARAN
+// =========================================
+
+function salinPembayaran() {
+  const tombol = $("copy-payment");
+
+  tombol.addEventListener("click", async () => {
+    const nomor = $("payment-number").textContent.trim();
+
+    try {
+      await navigator.clipboard.writeText(nomor);
+      alert("Nomor pembayaran berhasil disalin!");
+    } catch (error) {
+      alert("Silakan salin nomor pembayaran secara manual: " + nomor);
+    }
+  });
+}
+
+// =========================================
+// MENUTUP POP-UP
+// =========================================
+
+function tutupPemesanan() {
+  const modal = $("product-modal");
+
+  modal.hidden = true;
+  modal.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+}
+
+$("modal-close").addEventListener("click", tutupPemesanan);
+$("modal-overlay").addEventListener("click", tutupPemesanan);
+
+document.addEventListener("keydown", event => {
+  if (
+    event.key === "Escape" &&
+    !$("product-modal").hidden
+  ) {
+    tutupPemesanan();
+  }
+});
+
+// =========================================
+// MEMPROSES PILIHAN PAKET
+// =========================================
+
+$("product-package").addEventListener("change", event => {
+  isiPilihanDurasi(event.target.value);
+
+  paketAktif = null;
+  hargaAktif = 0;
+
+  $("unit-price").textContent = "Rp0";
+  $("order-total").textContent = "Rp0";
+});
+
+$("product-duration").addEventListener("change", event => {
+  const index = Number(event.target.value);
+
+  if (event.target.value === "") {
+    paketAktif = null;
+    hargaAktif = 0;
+    return;
+  }
+
+  paketAktif = produkAktif.paket[index][0];
+  hargaAktif = produkAktif.paket[index][1];
+
+  hitungHarga();
+});
+
+$("order-quantity").addEventListener("input", hitungHarga);
+
+$("youtube-account")?.addEventListener("change", hitungHarga);
+
+// =========================================
+// CHECKOUT KE WHATSAPP
+// =========================================
+
+$("order-form").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!produkAktif || !paketAktif) {
+    alert("Silakan pilih paket dan durasi terlebih dahulu.");
+    return;
+  }
+
+  const nama = $("customer-name").value.trim();
+  const whatsapp = $("customer-whatsapp").value.trim();
+  const email = $("customer-email").value.trim();
+  const jumlah = Math.max(
+    1,
+    Number($("order-quantity").value) || 1
+  );
+  const pembayaran = $("payment-method").value;
+  const catatan = $("order-note").value.trim();
+
+  if (!nama || !whatsapp || !pembayaran) {
+    alert("Mohon lengkapi data pelanggan dan pembayaran.");
+    return;
+  }
+
+  if (produkAktif.wajibEmail && !email) {
+    alert("Email aktif wajib diisi untuk produk ini.");
+    $("customer-email").focus();
+    return;
+  }
+
+  let harga = hargaAktif;
+  let detailAkun = "";
+
+  if (produkAktif.pilihanAkun === "spotify") {
+    const akun = $("spotify-account").value;
+    const replace = $("spotify-replace").value;
+
+    if (!akun) {
+      alert("Silakan pilih jenis akun Spotify.");
+      return;
     }
 
-    if (produkAktif.opsi === "spotify") {
+    if (akun === "customer" && !replace) {
+      alert("Silakan pilih Replace atau No Replace.");
+      return;
+    }
 
-      const select = $("spotify-ac
+    detailAkun = akun === "seller"
+      ? "Akun seller"
+      : "Akun pribadi pelanggan - " + replace;
+  }
+
+  if (produkAktif.pilihanAkun === "youtube") {
+    const akun = $("youtube-account").value;
+
+    if (!akun) {
+      alert("Silakan pilih jenis akun YouTube.");
+      return;
+    }
+
+    if (akun === "seller") {
+      harga += 6000;
+      detailAkun = "Akun seller (+Rp6.000)";
+    } else {
+      detailAkun = "Akun pribadi pelanggan";
+    }
+  }
+
+  const total = harga * jumlah;
+
+  const tanggal = new Date().toLocaleString("id-ID", {
+    timeZone: "Asia/Jakarta"
+  });
+
+  const nomorPesanan =
+    "KS-" +
+    Date.now().toString().slice(-8);
+
+  const pesan =
+`*PESANAN KEDAI SALMAA*
+--------------------------------
+Nomor Pesanan: ${nomorPesanan}
+Tanggal: ${tanggal} WIB
+
+*DATA PELANGGAN*
+Nama: ${nama}
+WhatsApp: ${whatsapp}
+Email: ${email || "-"}
+
+*DETAIL PESANAN*
+Produk: ${produkAktif.nama}
+Paket: ${paketAktif}
+${detailAkun ? "Pilihan akun: " + detailAkun : ""}
+Jumlah: ${jumlah}
+Harga satuan: ${rp(harga)}
+Total pembayaran: *${rp(total)}*
+
+Metode pembayaran: ${pembayaran}
+${catatan ? "Catatan: " + catatan : ""}
+
+--------------------------------
+Status: Menunggu pembayaran.
+Terima kasih sudah memesan di Kedai Salmaa ♡`;
+
+  const url =
+    "https://wa.me/" +
+    TOKO.wa +
+    "?text=" +
+    encodeURIComponent(pesan);
+
+  window.open(url, "_blank");
+
+  tutupPemesanan();
+});
+
+// =========================================
+// INISIALISASI WEBSITE
+// =========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  tampilkanProduk();
+  statusToko();
+  aturPembayaran();
+  salinPembayaran();
+
+  setInterval(statusToko, 30000);
+});
