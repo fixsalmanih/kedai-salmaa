@@ -629,9 +629,7 @@ function statusToko() {
   const wadah = indikator?.parentElement;
 
   if (status) {
-    status.textContent = buka
-      ? "OPEN / BUKA SEKARANG"
-      : "CLOSED / TUTUP — Pesanan diproses saat toko buka";
+    status.textContent = buka ? "OPEN" : "CLOSE";
   }
 
   if (wadah) {
