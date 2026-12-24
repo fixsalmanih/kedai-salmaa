@@ -899,3 +899,75 @@ main {
   opacity: 0.85;
   transform: translateY(-2px);
 }
+
+/* =================================
+   KONTAK ADMIN
+================================= */
+
+.contact-section {
+  margin-bottom: 28px;
+  padding: 35px 20px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.contact-card {
+  max-width: 500px;
+  margin: 10px auto 0;
+  padding: 30px 20px;
+  background: #f2f8fd;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.contact-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.contact-card h3 {
+  color: var(--blue-dark);
+  margin-bottom: 10px;
+}
+
+.contact-card p {
+  color: #526f82;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.contact-button {
+  display: inline-block;
+  padding: 13px 24px;
+  background: var(--blue-dark);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.contact-button:hover {
+  background: #356b90;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE KONTAK ADMIN */
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 25px 14px;
+    border-radius: 20px;
+  }
+
+  .contact-card {
+    padding: 25px 15px;
+  }
+
+  .contact-button {
+    width: 100%;
+    max-width: 280px;
+  }
+}
