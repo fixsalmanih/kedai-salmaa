@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fce7ed">
+  <meta name="theme-color" content="#eef6fd">
 
   <title>Kedai Salmaa | Toko Digital Premium</title>
   <meta name="description" content="Kedai Salmaa menyediakan berbagai produk digital premium dengan harga terjangkau.">
@@ -14,12 +14,8 @@
 
 <body>
 
-  <!-- DEKORASI -->
-  <div class="decoration decoration-one">✿</div>
-  <div class="decoration decoration-two">♡</div>
-  <div class="decoration decoration-three">✧</div>
-  <div class="decoration decoration-four">୨୧</div>
-  <div class="decoration decoration-five">🌷</div>
+  <!-- DEKORASI BACKGROUND -->
+  <div class="background-decoration"></div>
 
   <!-- NAVIGASI -->
   <nav class="navbar">
@@ -27,7 +23,6 @@
     <a href="#produk">Produk</a>
     <a href="#testimoni">Testimoni</a>
     <a href="#informasi">Informasi</a>
-    <a href="#keranjang">🛒 Keranjang <span id="cart-count">0</span></a>
   </nav>
 
   <main>
@@ -35,12 +30,10 @@
     <!-- BERANDA -->
     <section id="home" class="home-section">
 
-      <!-- HEADER -->
       <div class="header-banner">
         <img src="assets/header.jpg" alt="Header Kedai Salmaa">
       </div>
 
-      <!-- PROFIL -->
       <div class="profile-wrapper">
         <img
           src="assets/profil.jpg"
@@ -49,7 +42,6 @@
         >
       </div>
 
-      <!-- IDENTITAS TOKO -->
       <div class="store-identity">
 
         <p class="welcome-text">♡ Selamat Datang di ♡</p>
@@ -58,7 +50,6 @@
 
         <div class="ornament">───── ✧ ─────</div>
 
-        <!-- DESKRIPSI TOKO -->
         <div class="store-description">
           🚌🧀 ga‌a‌d‌a energi 🥨 ⊹ છ b‌U‌at ngeluh 🧩 ⋮
           seⓂ️ua my e‌n‌e‌rgi gue ꒰ 🍅✋ kepake 🍓
@@ -68,7 +59,7 @@
 
         <div class="store-status">
           <span id="status-indicator">●</span>
-          <span id="status">BUKA</span>
+          <span id="status">MEMUAT STATUS...</span>
         </div>
 
         <p class="opening-hours">
@@ -82,29 +73,6 @@
         <a href="#informasi" class="admin-button">
           Informasi Toko ✧
         </a>
-
-      </div>
-
-      <!-- KEUNGGULAN -->
-      <div class="feature-section">
-
-        <div class="feature-card">
-          <span>💗</span>
-          <h3>Harga Bersahabat</h3>
-          <p>Produk dengan harga terjangkau.</p>
-        </div>
-
-        <div class="feature-card">
-          <span>⚡</span>
-          <h3>Proses Mudah</h3>
-          <p>Pemesanan praktis dan sederhana.</p>
-        </div>
-
-        <div class="feature-card">
-          <span>🎀</span>
-          <h3>Pelayanan Ramah</h3>
-          <p>Siap membantu pesananmu.</p>
-        </div>
 
       </div>
 
@@ -140,11 +108,280 @@
 
       </div>
 
-      <!-- DAFTAR PRODUK DARI JAVASCRIPT -->
-      <div class="product-container" id="product-container">
-      </div>
+      <!-- PRODUK DITAMPILKAN MELALUI JAVASCRIPT -->
+      <div
+        class="product-container"
+        id="product-container"
+      ></div>
 
     </section>
+
+    <!-- JENDELA PEMESANAN PRODUK -->
+    <div
+      class="product-modal"
+      id="product-modal"
+      hidden
+      aria-hidden="true"
+    >
+
+      <div class="modal-overlay" id="modal-overlay"></div>
+
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-product-name"
+      >
+
+        <button
+          type="button"
+          class="modal-close"
+          id="modal-close"
+          aria-label="Tutup"
+        >
+          ✕
+        </button>
+
+        <!-- INFORMASI PRODUK -->
+        <div class="modal-product-info">
+
+          <img
+            id="modal-product-image"
+            src=""
+            alt="Produk"
+          >
+
+          <h2 id="modal-product-name">Nama Produk</h2>
+
+          <p id="modal-product-description"></p>
+
+        </div>
+
+        <!-- FORM PEMESANAN MENYATU DENGAN PRODUK -->
+        <form id="order-form">
+
+          <input
+            type="hidden"
+            id="selected-product"
+            name="produk"
+          >
+
+          <!-- PILIHAN PAKET -->
+          <div class="form-group">
+
+            <label for="product-package">
+              Pilih Paket
+            </label>
+
+            <select
+              id="product-package"
+              name="paket"
+              required
+            >
+              <option value="">Pilih paket terlebih dahulu</option>
+            </select>
+
+          </div>
+
+          <!-- PILIHAN DURASI -->
+          <div class="form-group">
+
+            <label for="product-duration">
+              Pilih Durasi
+            </label>
+
+            <select
+              id="product-duration"
+              name="durasi"
+              required
+              disabled
+            >
+              <option value="">Pilih durasi</option>
+            </select>
+
+          </div>
+
+          <!-- PILIHAN TAMBAHAN PRODUK -->
+          <div
+            id="product-options"
+            class="product-options"
+            hidden
+          ></div>
+
+          <!-- JUMLAH PESANAN -->
+          <div class="form-group">
+
+            <label for="order-quantity">
+              Jumlah Pesanan
+            </label>
+
+            <input
+              type="number"
+              id="order-quantity"
+              name="jumlah"
+              min="1"
+              value="1"
+              required
+            >
+
+          </div>
+
+          <!-- HARGA OTOMATIS -->
+          <div class="order-price">
+
+            <span>Harga Satuan</span>
+            <strong id="unit-price">Rp0</strong>
+
+            <span>Total Pembayaran</span>
+            <strong id="order-total">Rp0</strong>
+
+          </div>
+
+          <!-- DATA PELANGGAN -->
+          <div class="customer-data">
+
+            <h3>Data Pelanggan</h3>
+
+            <div class="form-group">
+
+              <label for="customer-name">
+                Nama Lengkap
+              </label>
+
+              <input
+                type="text"
+                id="customer-name"
+                name="nama"
+                placeholder="Masukkan nama lengkap"
+                maxlength="60"
+                required
+              >
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="customer-whatsapp">
+                Nomor WhatsApp
+              </label>
+
+              <input
+                type="tel"
+                id="customer-whatsapp"
+                name="whatsapp"
+                placeholder="Contoh: 08xxxxxxxxxx"
+                pattern="[0-9+ ]{9,16}"
+                required
+              >
+
+            </div>
+
+            <!-- HANYA MUNCUL JIKA PRODUK WAJIB EMAIL -->
+            <div
+              class="form-group"
+              id="email-group"
+              hidden
+            >
+
+              <label for="customer-email">
+                Email Aktif
+              </label>
+
+              <input
+                type="email"
+                id="customer-email"
+                name="email"
+                placeholder="Masukkan email aktif"
+              >
+
+            </div>
+
+            <!-- CATATAN OPSIONAL -->
+            <div class="form-group">
+
+              <label for="order-note">
+                Catatan (Opsional)
+              </label>
+
+              <textarea
+                id="order-note"
+                name="catatan"
+                placeholder="Tulis catatan jika ada..."
+                maxlength="500"
+              ></textarea>
+
+            </div>
+
+          </div>
+
+          <!-- PEMBAYARAN -->
+          <div class="payment-section">
+
+            <h3>Metode Pembayaran</h3>
+
+            <div class="form-group">
+
+              <label for="payment-method">
+                Pilih Pembayaran
+              </label>
+
+              <select
+                id="payment-method"
+                name="pembayaran"
+                required
+              >
+
+                <option value="">Pilih metode pembayaran</option>
+                <option value="QRIS">QRIS</option>
+                <option value="DANA">DANA</option>
+                <option value="GoPay">GoPay</option>
+                <option value="ShopeePay">ShopeePay</option>
+
+              </select>
+
+            </div>
+
+            <div id="payment-detail" hidden>
+
+              <p id="payment-number"></p>
+
+              <button
+                type="button"
+                id="copy-payment"
+              >
+                Salin Nomor Pembayaran
+              </button>
+
+              <img
+                id="qris"
+                src="assets/qris.jpg"
+                alt="QRIS Kedai Salmaa"
+                hidden
+              >
+
+            </div>
+
+          </div>
+
+          <!-- TOMBOL KIRIM PESANAN -->
+          <button
+            type="submit"
+            id="send-order"
+            class="order-submit"
+          >
+            Kirim Pesanan ke WhatsApp ♡
+          </button>
+
+          <p class="order-notice">
+            Pastikan data pesanan dan pembayaran sudah benar
+            sebelum mengirimkan pesanan kepada admin.
+          </p>
+
+        </form>
+
+      </div>
+
+    </div>
 
     <!-- TESTIMONI -->
     <section id="testimoni" class="testimonial-section">
@@ -181,8 +418,9 @@
         <details>
           <summary>Bagaimana cara memesan produk?</summary>
           <p>
-            Pilih produk yang diinginkan, tentukan paket,
-            masukkan ke keranjang, lalu isi formulir pemesanan.
+            Pilih produk yang diinginkan, tentukan paket dan durasi,
+            lengkapi data pemesanan, pilih metode pembayaran,
+            lalu kirim pesanan melalui WhatsApp.
           </p>
         </details>
 
@@ -214,9 +452,8 @@
         <details>
           <summary>Apakah semua produk membutuhkan email?</summary>
           <p>
-            Persyaratan email mengikuti jenis produk.
-            Produk Canva Designer wajib mengisi email aktif
-            pada bagian Kirim Email.
+            Tidak. Email hanya diwajibkan untuk produk tertentu,
+            seperti Canva Designer dan Microsoft 365.
           </p>
         </details>
 
@@ -229,149 +466,6 @@
         </details>
 
       </div>
-
-    </section>
-
-    <!-- KERANJANG -->
-    <section id="keranjang" class="cart-section">
-
-      <div class="section-heading">
-        <span>🛍️</span>
-        <h2>Keranjang Belanja</h2>
-        <p>Periksa produk pilihanmu sebelum memesan ♡</p>
-      </div>
-
-      <div id="keranjang-list">
-        <p class="empty-cart">
-          Keranjang kamu masih kosong ♡
-        </p>
-      </div>
-
-      <div class="cart-total">
-
-        <h3>Total Pembayaran</h3>
-
-        <p id="total">Rp0</p>
-
-      </div>
-
-      <a href="#checkout" class="checkout-link">
-        Lanjut ke Pemesanan →
-      </a>
-
-    </section>
-
-    <!-- CHECKOUT -->
-    <section id="checkout" class="checkout-section">
-
-      <div class="section-heading">
-        <span>🎀</span>
-        <h2>Data Pemesanan</h2>
-        <p>Lengkapi informasi pesananmu.</p>
-      </div>
-
-      <form id="form">
-
-        <label for="nama">Nama Lengkap</label>
-
-        <input
-          id="nama"
-          name="nama"
-          type="text"
-          placeholder="Masukkan nama lengkap"
-          maxlength="60"
-          required
-        >
-
-        <label for="whatsapp">Nomor WhatsApp</label>
-
-        <input
-          id="whatsapp"
-          name="whatsapp"
-          type="tel"
-          placeholder="Contoh: 08xxxxxxxxxx"
-          pattern="[0-9+ ]{9,16}"
-          required
-        >
-
-        <label for="email">Alamat Email</label>
-
-        <input
-          id="email"
-          name="email"
-          type="email"
-          placeholder="Masukkan email jika diperlukan"
-        >
-
-        <label for="pembayaran">Metode Pembayaran</label>
-
-        <select id="pembayaran" name="pembayaran" required>
-
-          <option value="">Pilih metode pembayaran</option>
-          <option value="QRIS">QRIS</option>
-          <option value="DANA">DANA</option>
-          <option value="GoPay">GoPay</option>
-          <option value="ShopeePay">ShopeePay</option>
-
-        </select>
-
-        <!-- INFORMASI PEMBAYARAN -->
-        <div id="payment-detail" hidden>
-
-          <h3>Informasi Pembayaran</h3>
-
-          <p id="payment-number"></p>
-
-          <button type="button" id="copy-payment">
-            Salin Nomor Pembayaran
-          </button>
-
-          <img
-            id="qris"
-            src="assets/qris.jpg"
-            alt="Kode QRIS Kedai Salmaa"
-            hidden
-          >
-
-        </div>
-
-        <label for="catatan">Catatan Tambahan</label>
-
-        <textarea
-          id="catatan"
-          name="catatan"
-          placeholder="Tulis catatan jika ada..."
-          maxlength="500"
-        ></textarea>
-
-        <button type="submit" id="kirim">
-          Buat Pesanan ♡
-        </button>
-
-      </form>
-
-    </section>
-
-    <!-- NOTA PESANAN -->
-    <section id="nota" hidden>
-
-      <div class="section-heading">
-        <span>💗</span>
-        <h2>Rincian Pesanan</h2>
-      </div>
-
-      <pre id="isiNota"></pre>
-
-      <p id="info"></p>
-
-      <a
-        id="wa"
-        class="tombol"
-        target="_blank"
-        rel="noopener"
-      >
-        Kirim Pesanan ke WhatsApp
-      </a>
 
     </section>
 
