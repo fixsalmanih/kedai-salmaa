@@ -877,3 +877,21 @@ main {
   }
 
 }
+
+/* TOMBOL TESTIMONI TELEGRAM */
+.testimonial-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 25px;
+  background: var(--blue-dark);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.testimonial-link:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
